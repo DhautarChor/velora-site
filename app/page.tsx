@@ -12,7 +12,15 @@ const SERVER_PORT = "19132";
 /* ================= PARTICLES ================= */
 
 function ParticleBackground() {
-  const [particles, setParticles] = useState([]);
+  type Particle = {
+    width: number;
+    height: number;
+    left: number;
+    top: number;
+    duration: number;
+  };
+
+  const [particles, setParticles] = useState<Particle[]>([]);
 
   useEffect(() => {
     const generated = [...Array(30)].map(() => ({
@@ -62,7 +70,13 @@ function JoinFloating() {
   );
 }
 
-const NetworkCard = ({ children, onClick }) => (
+type NetworkCardProps = {
+  children: React.ReactNode;
+  onClick?: () => void;
+};
+
+const NetworkCard: React.FC<NetworkCardProps> = ({ children, onClick }) => (
+
   <motion.div
     whileHover={{ y: -6, scale: onClick ? 1.02 : 1 }}
     onClick={onClick}
@@ -79,7 +93,18 @@ const NetworkCard = ({ children, onClick }) => (
 /* ================= SERVER STATUS ================= */
 
 function StatusBadge() {
-  const [data, setData] = useState(null);
+  type ServerStatus = {
+    online: boolean;
+    players?: {
+      online?: number;
+    };
+    debug?: {
+      ping?: number;
+    };
+  };
+
+  const [data, setData] = useState<ServerStatus | null>(null);
+
 
   useEffect(() => {
     fetch(`https://api.mcsrvstat.us/2/${SERVER_IP}`)
@@ -113,7 +138,7 @@ function DiscordWidget() {
       src="https://discord.com/widget?id=1447308100011823246&theme=dark"
       width="100%"
       height="300"
-      allowtransparency="true"
+      allowTransparency={true}
       sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
       className="rounded-xl border border-white/10"
     />
@@ -122,7 +147,11 @@ function DiscordWidget() {
 
 /* ================= STORE ================= */
 
-function PurchaseButton({ link }) {
+type PurchaseButtonProps = {
+  link: string;
+};
+
+function PurchaseButton({ link }: PurchaseButtonProps) {
   return (
     <a href={link} target="_blank">
       <button
@@ -403,7 +432,14 @@ function HomePage() {
 }
 
 function NewsPage() {
-  const [news, setNews] = React.useState([]);
+  type NewsItem = {
+    avatar: string;
+    author: string;
+    content: string;
+  };
+
+  const [news, setNews] = React.useState<NewsItem[]>([]);
+
 
   React.useEffect(() => {
   fetch("/api/news")
@@ -457,7 +493,7 @@ function NewsPage() {
 
 
 function CareersPage() {
-  const [open, setOpen] = useState(null);
+  const [open, setOpen] = useState<string | null>(null);
 
   const careers = [
     {
@@ -588,7 +624,7 @@ Builders play an important role in shaping the visual identity and atmosphere of
 }
 
 function HelpPage() {
-  const [faqOpen, setFaqOpen] = useState(null);
+  const [faqOpen, setFaqOpen] = useState<number | null>(null);
 
   const openDiscord = () => window.open("https://discord.gg/mKq7MDX8bQ", "_blank");
 
